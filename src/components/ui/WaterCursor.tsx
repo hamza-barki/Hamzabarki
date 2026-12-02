@@ -124,8 +124,11 @@ export function WaterCursor() {
       // Keep existing round "VIEW" circle behavior and do NOT create two competing circles
       const isProjectRow = !!(
         target &&
-        (target.closest('section[aria-label="Selected work"] a[href^="/projects/"]') ||
-          target.closest('[data-testid="selected-work-view-circle"]'))
+        (target.closest('#work a[href^="/projects/"]') ||
+          target.closest('section[aria-label="Selected work"] a[href^="/projects/"]') ||
+          target.closest('[data-project-row]') ||
+          target.closest('[data-testid="selected-work-view-circle"]') ||
+          target.closest('[data-testid="selected-work-hover-card"]'))
       );
 
       if (isProjectRow) {
@@ -159,8 +162,11 @@ export function WaterCursor() {
       const target = e.target as HTMLElement | null;
       const isProjectRow = !!(
         target &&
-        (target.closest('section[aria-label="Selected work"] a[href^="/projects/"]') ||
-          target.closest('[data-testid="selected-work-view-circle"]'))
+        (target.closest('#work a[href^="/projects/"]') ||
+          target.closest('section[aria-label="Selected work"] a[href^="/projects/"]') ||
+          target.closest('[data-project-row]') ||
+          target.closest('[data-testid="selected-work-view-circle"]') ||
+          target.closest('[data-testid="selected-work-hover-card"]'))
       );
       if (isProjectRow) return;
 

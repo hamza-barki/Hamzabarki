@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { LazyMotion } from "framer-motion";
+import { LazyMotion, AnimatePresence } from "framer-motion";
 import * as m from "framer-motion/m";
 import { Container } from "@/components/ui/Container";
 import { OWNER_PROFILE } from "@/lib/constants";
@@ -58,6 +58,7 @@ export function SelectedWork() {
     <LazyMotion features={loadFeatures}>
       <section
         id="work"
+        aria-label="Selected work"
         className="py-20 sm:py-28 bg-white dark:bg-surface-base border-b border-border-color dark:border-white/10 transition-colors duration-250 motion-reduce:transition-none relative"
         onPointerMove={handlePointerMove}
       >
@@ -102,8 +103,17 @@ export function SelectedWork() {
                   {/* The whole row is ONE link */}
                   <Link
                     href={`/projects/${item.slug}`}
-                    onPointerEnter={() => {
-                      if (canHover) setHoveredIndex(idx);
+                    data-project-row="true"
+                    onPointerEnter={(e) => {
+                      if (canHover) {
+                        setPointerPos({ x: e.clientX, y: e.clientY });
+                        setHoveredIndex(idx);
+                      }
+                    }}
+                    onPointerMove={(e) => {
+                      if (canHover) {
+                        setPointerPos({ x: e.clientX, y: e.clientY });
+                      }
                     }}
                     onPointerLeave={() => {
                       if (canHover) setHoveredIndex(null);
@@ -174,25 +184,30 @@ export function SelectedWork() {
                   {/* Keyboard focus static preview card (appears in fixed spot near row) */}
                   {isFocused && !isHovered && (
                     <div
-                      className="hidden lg:flex flex-col absolute right-8 top-1/2 -translate-y-1/2 z-30 pointer-events-none rounded-2xl bg-white dark:bg-[#0B1F38] p-3 shadow-2xl border border-border-color dark:border-white/10 w-[420px] h-[260px]"
-                      style={{ transform: "translateY(-50%) rotate(-5deg)", transformOrigin: "center center" }}
+                      className="hidden lg:flex flex-col absolute right-8 top-1/2 -translate-y-1/2 z-30 pointer-events-none rounded-xl bg-white/95 dark:bg-[#0c182c]/95 backdrop-blur-xl p-2.5 shadow-[0_20px_45px_-12px_rgba(15,23,42,0.25),0_0_0_1px_rgba(226,232,240,0.85)] dark:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.1)] w-[320px] h-[200px]"
+                      style={{ transform: "translateY(-50%) rotate(-2deg)", transformOrigin: "center center" }}
                     >
-                      <div className="flex items-center justify-between pb-2">
+                      <div className="flex items-center justify-between pb-2 px-1">
                         <div className="flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1] dark:bg-white/20" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1] dark:bg-white/20" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1] dark:bg-white/20" />
+                          <span className="w-2 h-2 rounded-full bg-[#FF5F56]/90 shadow-sm" />
+                          <span className="w-2 h-2 rounded-full bg-[#FFBD2E]/90 shadow-sm" />
+                          <span className="w-2 h-2 rounded-full bg-[#27C93F]/90 shadow-sm" />
                         </div>
-                        <span className="text-[11px] font-mono font-medium text-slate-500 dark:text-slate-400">
-                          {item.title}
-                        </span>
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[11px] font-mono font-medium text-slate-700 dark:text-slate-300 truncate max-w-[170px]">
+                            {item.title}
+                          </span>
+                          <span className="text-[9px] font-mono font-semibold uppercase tracking-wider text-blue-600 dark:text-[#93C5FD] bg-blue-50 dark:bg-blue-950/70 px-1.5 py-0.5 rounded border border-blue-200/60 dark:border-blue-800/60">
+                            Preview
+                          </span>
+                        </div>
                       </div>
-                      <div className="relative flex-1 w-full rounded-lg overflow-hidden border border-border-color dark:border-white/10 bg-slate-100 dark:bg-slate-900">
+                      <div className="relative flex-1 w-full rounded-lg overflow-hidden border border-slate-200/80 dark:border-white/10 bg-slate-900 shadow-inner">
                         <Image
                           src={item.screenshot.src}
                           alt={item.screenshot.alt}
                           fill
-                          sizes="420px"
+                          sizes="320px"
                           priority
                           className="object-cover object-top"
                         />
@@ -228,13 +243,16 @@ export function SelectedWork() {
         </Container>
 
         {/* Dynamic Desktop Hover Floating Preview Card & View Circle */}
-        {canHover && !isReduced && hoveredIndex !== null && (
-          <SelectedWorkDesktopPreview
-            items={SELECTED_WORK_ITEMS}
-            hoveredIndex={hoveredIndex}
-            pointerPos={pointerPos}
-          />
-        )}
+        <AnimatePresence>
+          {canHover && !isReduced && hoveredIndex !== null && (
+            <SelectedWorkDesktopPreview
+              key="desktop-preview"
+              items={SELECTED_WORK_ITEMS}
+              hoveredIndex={hoveredIndex}
+              pointerPos={pointerPos}
+            />
+          )}
+        </AnimatePresence>
       </section>
     </LazyMotion>
   );

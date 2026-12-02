@@ -4,7 +4,9 @@
  * Location-independent professional profile.
  */
 
-export const WHATSAPP_BASE_URL = "https://wa.me/message/C7IX2L6KIRPDA1";
+export const WHATSAPP_NUMBER = "923285685412";
+export const WHATSAPP_DISPLAY_NUMBER = "03285685412";
+export const WHATSAPP_BASE_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 export const WHATSAPP_PREFILLED_MESSAGE =
   "Hi Hamza, I came across your portfolio and would like to discuss a project with you.";
 
@@ -53,6 +55,8 @@ export const OWNER_PROFILE = {
   },
   contacts: {
     email: "hamzabarki330@gmail.com",
+    phone: WHATSAPP_DISPLAY_NUMBER,
+    phoneHref: `tel:+${WHATSAPP_NUMBER}`,
     whatsapp: getWhatsAppUrl(),
     whatsappRaw: WHATSAPP_BASE_URL,
     mailto: getMailtoUrl(),

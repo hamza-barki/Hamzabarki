@@ -1,18 +1,87 @@
-Hi there, I'm Hamza Barki 👋
+# Hamza Barki — Portfolio & Digital Showcase
 
-Full-Stack Developer & Product Builder
+A modern, high-performance portfolio website built with **Next.js 15 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
 
-I build modern websites, web applications, and custom business software engineered to solve real problems and run reliably.
+Designed with an editorial, typography-forward aesthetic, dark/light theme support, accessible interactive states, and responsive layouts tested across mobile, tablet, and desktop viewports.
 
-💻 What I Work With
-Frontend: Next.js, React, TypeScript, Tailwind CSS, HTML5, CSS3, JavaScript
-Backend & APIs: Node.js, Express, REST APIs
-Databases & Cloud: MongoDB, Firebase, SQLite
-Tools & Workflow: Git, GitHub, VS Code
-🚀 Featured Work
-Al-Madina POS: A fast, keyboard-first desktop management and billing system with local data storage and receipt printing.
-HisaabHub: A multi-user cloud ledger and bookkeeping web app featuring real-time balance updates and WhatsApp payment reminders.
-📬 Get In Touch
-💬 WhatsApp: Direct Chat
-✉️ Email: hamzabarki330@gmail.com
-🌐 Facebook: Hamza Barki
+---
+
+## ⚡ Tech Stack
+
+- **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
+- **Library**: [React 19](https://react.dev/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS 3.4](https://tailwindcss.com/)
+- **Animation**: [Framer Motion 12](https://motion.dev/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Fonts**: Plus Jakarta Sans, Instrument Serif, JetBrains Mono
+
+---
+
+## 🚀 Key Features
+
+- **Direction C Editorial Design**: Typographic hierarchy combining modern sans-serif headings with delicate serif italic accents and clean 1px borders.
+- **Adaptive Day & Night Mode**: Persistent theme selection (`light` / `dark`) with zero-flicker inline hydration script and WCAG AA contrast compliance.
+- **Mobile-First Responsive Layout**: Optimized for 360px, 390px, 412px, 768px, and 1440px displays with zero horizontal scroll overflow.
+- **Motion & Accessibility**:
+  - Lazy-loaded motion features for minimal initial JavaScript bundle size.
+  - Strict `prefers-reduced-motion` fallbacks (no jarring animations when reduced motion is preferred).
+  - Semantic HTML landmarks, skip link, ARIA attributes, and accessible touch targets (≥ 44×44px).
+- **Featured Projects & Case Studies**:
+  - **Al-Madina POS**: Desktop point-of-sale system built for keyboard-first checkout, credit tracking, and local database storage.
+  - **HisaabHub**: Multi-user cloud ledger and bookkeeping web app with real-time sync and payment reminders.
+
+---
+
+## 🛠️ Getting Started
+
+### Prerequisites
+
+- Node.js 18.18+ or 20+
+- npm / pnpm / yarn
+
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/hamza-barki/hamza-barki-portfolio.git
+   cd hamza-barki-portfolio
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+
+4. **Open in browser:**
+   Open [http://localhost:3000](http://localhost:3000) to view the site.
+
+---
+
+## 📦 Scripts
+
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Starts local Next.js development server |
+| `npm run build` | Compiles production-optimized static build |
+| `npm run start` | Starts Next.js production server |
+| `npm run lint` | Runs ESLint analysis |
+| `npx tsc --noEmit` | Validates TypeScript types across the codebase |
+
+---
+
+## 📬 Contact & Connect
+
+- **Email**: [hamzabarki330@gmail.com](mailto:hamzabarki330@gmail.com)
+- **WhatsApp**: [Direct Chat (03285685412)](https://wa.me/923285685412)
+- **GitHub**: [@hamza-barki](https://github.com/hamza-barki)
+- **Facebook**: [Hamza Barki](https://web.facebook.com/profile.php?id=61573175301827)
+
+---
+
+© 2026 Hamza Barki. All rights reserved.

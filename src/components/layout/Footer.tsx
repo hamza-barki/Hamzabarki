@@ -1,7 +1,7 @@
 import React from "react";
 import { OWNER_PROFILE, NAV_LINKS } from "@/lib/constants";
 import { Container } from "@/components/ui/Container";
-import { Mail, MessageCircle, Github, Facebook } from "lucide-react";
+import { Mail, MessageCircle, Phone, Github, Facebook } from "lucide-react";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -71,6 +71,13 @@ export function Footer() {
               >
                 <MessageCircle className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 transition-transform duration-200 group-hover:scale-110" />
                 <span>WhatsApp Direct Chat</span>
+              </a>
+              <a
+                href={OWNER_PROFILE.contacts.phoneHref}
+                className="group min-h-[44px] inline-flex items-center gap-2.5 text-[#334155] hover:text-[#0F172A] dark:text-[#B6C2D6] dark:hover:text-white transition-colors"
+              >
+                <Phone className="w-5 h-5 text-[#1D5FD6] dark:text-[#7DB4FF] shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                <span>{OWNER_PROFILE.contacts.phone}</span>
               </a>
               <div className="flex items-center gap-3 pt-3">
                 <a
